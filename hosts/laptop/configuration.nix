@@ -53,6 +53,7 @@
       spotify
       discord
       obsidian
+      signal-desktop
       libreoffice
     ];
   };
@@ -62,6 +63,9 @@
     "full".configuration = {
       environment.etc."specialisation".text = "full";
       system.nixos.tags = [ "full" ];
+
+      services.udisks2.enable = true;
+      services.gvfs.enable = true;
 
       # Turning off stuff from minimal setup
       services.greetd.enable = lib.mkForce false;
@@ -74,10 +78,14 @@
         "com.github.tchx84.Flatseal"
         "com.mattjakeman.ExtensionManager"
         "com.stremio.Stremio"
+        "com.github.scrivanolabs.scrivano"
         "ch.tlaun.TL"
       ];
       users.users.rafaeldg.packages = with pkgs; [
+        drawio
         lutris
+        parsec-bin
+        moonlight-qt
       ];
       programs.steam = {
         enable = true;

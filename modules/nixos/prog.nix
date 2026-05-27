@@ -25,6 +25,7 @@
     #jetbrains.rust-rover
     #jetbrains.webstorm
     #jetbrains.clion
+    #stm32cubemx
     arduino-ide
 
     # Terminal
@@ -53,7 +54,8 @@
     dotnet-sdk_9
     nodejs_22
     typescript
-    python312
+    #python312
+    beam28Packages.elixir
     (jdk.override { enableJavaFX = true; })
   ];
 

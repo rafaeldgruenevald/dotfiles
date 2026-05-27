@@ -27,6 +27,10 @@
     # :term vterm
     libtool
     gnumake
+    # :lang (org +roam)
+    wl-clipboard
+    graphviz
+    sqlite
     # :lang rust
     rust-analyzer
     # :lang cc

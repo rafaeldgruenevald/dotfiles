@@ -13,6 +13,9 @@
       clean.extraArgs = "--keep-since 7d --keep 5";
       flake = "/home/rafaeldg/dotfiles";
     };
+    #stm32cubeide = {
+    #  enable = true;
+    #};
     neovim = {
       enable = true;
       viAlias = true;

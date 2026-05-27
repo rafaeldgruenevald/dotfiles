@@ -2,14 +2,24 @@
   description = "Nixos config flake";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11";
 
-    nix-flatpak.url = "github:gmodena/nix-flatpak";
+    #nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
-    stylix.url = "github:danth/stylix";
+    nix-flatpak = {
+      url = "github:gmodena/nix-flatpak";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    stylix = {
+      url = "github:nix-community/stylix/release-25.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    #stm32cubeide.url = "path:./modules/nixos/stm32cubeide/";
 
     home-manager = {
-      url = "github:nix-community/home-manager";
+      url = "github:nix-community/home-manager/release-25.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -22,8 +32,9 @@
         modules = [
           ./hosts/laptop/configuration.nix
           inputs.nix-flatpak.nixosModules.nix-flatpak
-          inputs.home-manager.nixosModules.default
           inputs.stylix.nixosModules.stylix
+          #inputs.stm32cubeide.nixosModules.default
+          inputs.home-manager.nixosModules.default
         ];
       };
     };
