@@ -6,8 +6,8 @@
 
     #nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
-    nix-flatpak = {
-      url = "github:gmodena/nix-flatpak";
+    home-manager = {
+      url = "github:nix-community/home-manager/release-25.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -16,26 +16,23 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    #stm32cubeide.url = "path:./modules/nixos/stm32cubeide/";
-
-    home-manager = {
-      url = "github:nix-community/home-manager/release-25.11";
+    nix-flatpak = {
+      url = "github:gmodena/nix-flatpak";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    #stm32cubeide.url = "path:./modules/nixos/stm32cubeide/";
+
   };
 
   outputs =
     { self, nixpkgs, ... }@inputs:
+    let
+    	mkHost = import ./lib/mkHost.nix { inherit nixpkgs inputs self; };
+    in
     {
-      nixosConfigurations.laptop = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs; };
-        modules = [
-          ./hosts/laptop/configuration.nix
-          inputs.nix-flatpak.nixosModules.nix-flatpak
-          inputs.stylix.nixosModules.stylix
-          #inputs.stm32cubeide.nixosModules.default
-          inputs.home-manager.nixosModules.default
-        ];
-      };
+    	nixosConfigurations = {
+	  laptop = mkHost ./hosts/laptop;
+	};
     };
 }
