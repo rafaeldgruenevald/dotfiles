@@ -9,6 +9,7 @@
   boot = {
     # Kernel
     kernelPackages = pkgs.linuxPackages_zen;
+    kernelParams = [ "usbcore.autosuspend=-1" ];
 
     # Bootloader.
     loader.systemd-boot.enable = true;
@@ -78,20 +79,6 @@
     nerd-fonts.dejavu-sans-mono
     noto-fonts-cjk-sans
   ];
-
-  # System-wide style settings
-  stylix = {
-    enable = true;
-    autoEnable = true;
-    polarity = "dark";
-    cursor = {
-      package = pkgs.bibata-cursors;
-      name = "Bibata-Modern-Ice";
-      size = 24;
-    };
-    image = ../wallpapers/The_Artists_Garden_at_Eragny.png;
-    base16Scheme = "${pkgs.base16-schemes}/share/themes/gruvbox-dark-hard.yaml";
-  };
 
   xdg.portal = {
     enable = true;

@@ -4,10 +4,10 @@
   home.packages = with pkgs.gnomeExtensions; [
     appindicator
     caffeine
-    forge
-    #search-light
+    # forge
     blur-my-shell
-    screen-rotate
+    paperwm
+    vertical-workspaces
   ];
   dconf.settings = {
     # GNOME Shell Extensions
@@ -17,8 +17,7 @@
       enabled-extensions = [
         "appindicatorsupport@rgcjonas.gmail.com"
         "caffeine@patapon.info"
-        "forge@jmmaranan.com"
-        #"search-light@icedman.github.com"
+        # "forge@jmmaranan.com"
         "blur-my-shell@aunetx"
         "screen-rotate@shyzus.github.io"
       ];
@@ -27,19 +26,15 @@
       show-battery-percentage = true;
     };
     # GNOME Forge Extension Config
-    "org/gnome/shell/extensions/forge" = {
-      stacked-tiling-mode-enabled = false;
-      tabbed-tiling-mode-enabled = false;
-      tiling-mode-enabled = true;
-    };
+    # "org/gnome/shell/extensions/forge" = {
+    #   stacked-tiling-mode-enabled = false;
+    #   tabbed-tiling-mode-enabled = false;
+    #   tiling-mode-enabled = true;
+    # };
     "org/gnome/shell/extensions/forge/keybindings" = {
       prefs-tiling-toggle = [ ];
       window-swap-last-active = [ ];
     };
-    # GNOME Search-Light Config
-    #"org/gnome/shell/extensions/search-light" = {
-    #  shortcut-search = [ "<Shift><Super>Return" ];
-    #};
     # GNOME Desktop Keybinds
     "org/gnome/desktop/wm/keybindings" = {
       toggle-maximized = [ ];
@@ -165,15 +160,15 @@
       command = "librewolf";
       binding = "<Super>w";
     };
-    "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1" = {
-      name = "Lauch Terminal";
-      command = "kgx";
-      binding = "<Super>Return";
-    };
-    "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2" = {
-      name = "Lauch Editor";
-      command = "emacsclient -c";
-      binding = "<Super>e";
-    };
+    # "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1" = {
+    #   name = "Lauch Terminal";
+    #   command = "kgx";
+    #   binding = "<Super>Return";
+    # };
+    # "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2" = {
+    #   name = "Lauch Editor";
+    #   command = "emacsclient -c";
+    #   binding = "<Super>e";
+    # };
   };
 }

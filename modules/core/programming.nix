@@ -24,7 +24,9 @@
     jetbrains.idea-oss
     #jetbrains.rust-rover
     #jetbrains.webstorm
-    #jetbrains.clion
+    jetbrains.clion
+    vcpkg
+    raylib
     #stm32cubemx
     arduino-ide
 
@@ -45,23 +47,7 @@
     typescript-language-server
     prettierd
     ccls
-
-    # Languages
-    go
-    gcc
-    lua
-    rustup
-    dotnet-sdk_9
-    nodejs_22
-    typescript
-    #python312
-    beam28Packages.elixir
-    (jdk.override { enableJavaFX = true; })
   ];
-
-  environment.sessionVariables = {
-    DOTNET_ROOT = "${pkgs.dotnet-sdk_9}/share/dotnet";
-  };
 
   # Required for nixd
   nix.nixPath = [ "nixpkgs=${inputs.nixpkgs}" ];

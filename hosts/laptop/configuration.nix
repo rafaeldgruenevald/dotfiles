@@ -13,27 +13,14 @@
   imports = [
     ./hardware-configuration.nix # Include the results of the hardware scan.
     ../common.nix
-    ../.././modules/nixos/prog.nix
-    ../.././modules/nixos/intel.nix
-    ../.././modules/nixos/sway.nix
-    ../.././modules/nixos/programs.nix
-    ../.././modules/nixos/virtualization.nix # add more stuff
-    ../.././modules/nixos/emacs.nix
+    ../../modules/core
+    ../../modules/gnome/nx
+    ../../modules/emacs/nx
+    ../../modules/nvim/nx
     inputs.home-manager.nixosModules.default
   ];
 
   networking.hostName = "laptop";
-
-  networking.firewall.allowedTCPPorts = [
-    4242
-    1883
-    9001
-  ];
-  networking.firewall.allowedUDPPorts = [
-    4242
-    1883
-    9001
-  ];
 
   users.users.rafaeldg = {
     isNormalUser = true;
@@ -52,51 +39,31 @@
       dconf
       spotify
       discord
-      obsidian
-      signal-desktop
       libreoffice
+      mpv
+      lutris
     ];
   };
 
-  specialisation = {
-    # All my stuff
-    "full".configuration = {
-      environment.etc."specialisation".text = "full";
-      system.nixos.tags = [ "full" ];
+  services.udisks2.enable = true;
+  services.gvfs.enable = true;
 
-      services.udisks2.enable = true;
-      services.gvfs.enable = true;
-
-      # Turning off stuff from minimal setup
-      services.greetd.enable = lib.mkForce false;
-      services.blueman.enable = lib.mkForce false;
-
-      imports = [
-        ../.././modules/nixos/gnome.nix
-      ];
-      services.flatpak.packages = [
-        "com.github.tchx84.Flatseal"
-        "com.mattjakeman.ExtensionManager"
-        "com.stremio.Stremio"
-        "com.github.scrivanolabs.scrivano"
-        "ch.tlaun.TL"
-      ];
-      users.users.rafaeldg.packages = with pkgs; [
-        drawio
-        lutris
-        parsec-bin
-        moonlight-qt
-      ];
-      programs.steam = {
-        enable = true;
-        gamescopeSession.enable = true;
-        remotePlay.openFirewall = true;
-        dedicatedServer.openFirewall = true;
-        localNetworkGameTransfers.openFirewall = true;
-      };
-      programs.gamemode.enable = true;
-    };
+  services.flatpak.packages = [
+    "com.github.tchx84.Flatseal"
+    "com.mattjakeman.ExtensionManager"
+    "com.stremio.Stremio"
+    "com.github.scrivanolabs.scrivano"
+    "io.github.giantpinkrobots.bootqt"
+    "ch.tlaun.TL"
+  ];
+  programs.steam = {
+    enable = true;
+    gamescopeSession.enable = true;
+    remotePlay.openFirewall = true;
+    dedicatedServer.openFirewall = true;
+    localNetworkGameTransfers.openFirewall = true;
   };
+  programs.gamemode.enable = true;
 
   # Home-Manager
   home-manager = {

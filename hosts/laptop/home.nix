@@ -9,12 +9,9 @@
 
 {
   imports = [
-    ../.././modules/home-manager/emacs/emacs.nix
-    ../.././modules/home-manager/sw/sway.nix
-  ]
-  ++ lib.optionals (builtins.elem "full" tags) [
-    ../.././modules/home-manager/gdm/gnome.nix
-    ../.././modules/home-manager/nv/nvim.nix
+    ../../modules/gnome/hm
+    ../../modules/emacs/hm
+    ../../modules/nvim/hm
   ];
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
@@ -66,13 +63,6 @@
   programs.vscode = {
     enable = true;
     package = pkgs.vscode.fhsWithPackages (ps: with ps; [ avrdude ]);
-  };
-
-  # Set Icon Theme
-  stylix.iconTheme = {
-    enable = true;
-    dark = "WhiteSur";
-    package = pkgs.whitesur-icon-theme;
   };
 
   nixpkgs.config.allowUnfree = true;
