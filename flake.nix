@@ -10,16 +10,15 @@
       url = "github:gmodena/nix-flatpak";
     };
 
-    stylix = {
-      url = "github:nix-community/stylix/release-25.11";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    #stm32cubeide.url = "path:./modules/nixos/stm32cubeide/";
-
     home-manager = {
       url = "github:nix-community/home-manager/release-25.11";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    plasma-manager = {
+      url = "github:nix-community/plasma-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
     };
   };
 
@@ -31,9 +30,13 @@
         modules = [
           ./hosts/laptop/configuration.nix
           inputs.nix-flatpak.nixosModules.nix-flatpak
-          inputs.stylix.nixosModules.stylix
           #inputs.stm32cubeide.nixosModules.default
-          inputs.home-manager.nixosModules.default
+          inputs.home-manager.nixosModules.home-manager
+          {
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+            home-manager.sharedModules = [ inputs.plasma-manager.homeModules.plasma-manager ];
+          }
         ];
       };
     };

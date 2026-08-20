@@ -38,15 +38,6 @@
     tldr
     zoxide
     fastfetch
-
-    # LSP & Formatters
-    nixd
-    nixfmt-rfc-style
-    lua-language-server
-    stylua
-    typescript-language-server
-    prettierd
-    ccls
   ];
 
   # Required for nixd

@@ -21,6 +21,5 @@
       viAlias = true;
       vimAlias = true;
     };
-    dconf.enable = true;
   };
 }

@@ -14,6 +14,7 @@
     ./hardware-configuration.nix # Include the results of the hardware scan.
     ../common.nix
     ../../modules/core
+    ../../modules/kde/nx
     ../../modules/gnome/nx
     ../../modules/emacs/nx
     ../../modules/nvim/nx
@@ -25,6 +26,7 @@
   users.users.rafaeldg = {
     isNormalUser = true;
     description = "Rafael Delazeri Gruenevald";
+    initialPassword = "password";
 
     extraGroups = [
       "networkmanager"
@@ -36,12 +38,11 @@
       "tty"
     ];
     packages = with pkgs; [
-      dconf
       spotify
       discord
       libreoffice
+      qbittorrent
       mpv
-      lutris
     ];
   };
 
@@ -53,17 +54,7 @@
     "com.mattjakeman.ExtensionManager"
     "com.stremio.Stremio"
     "com.github.scrivanolabs.scrivano"
-    "io.github.giantpinkrobots.bootqt"
-    "ch.tlaun.TL"
   ];
-  programs.steam = {
-    enable = true;
-    gamescopeSession.enable = true;
-    remotePlay.openFirewall = true;
-    dedicatedServer.openFirewall = true;
-    localNetworkGameTransfers.openFirewall = true;
-  };
-  programs.gamemode.enable = true;
 
   # Home-Manager
   home-manager = {

@@ -10,6 +10,7 @@
 {
   imports = [
     ../../modules/gnome/hm
+    ../../modules/kde/hm
     ../../modules/emacs/hm
     ../../modules/nvim/hm
   ];
@@ -64,8 +65,6 @@
     enable = true;
     package = pkgs.vscode.fhsWithPackages (ps: with ps; [ avrdude ]);
   };
-
-  nixpkgs.config.allowUnfree = true;
 
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
